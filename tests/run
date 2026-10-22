@@ -92,6 +92,8 @@ readonly SCRIPTDIR=$(realpath "$(dirname "${BASH_SOURCE[0]}")")
 declare -rx PRJDIR=$(git -C "$SCRIPTDIR" rev-parse --show-toplevel)
 readonly BINDIR="$PRJDIR/bin"
 declare -rx CONFDIR="${PRJDIR%%/htdocs/*}/htdocs/etc"
+declare -rx LOCALSTATEDIR="${PRJDIR%%/htdocs/*}/htdocs/var"
+declare -rx RUNSTATEDIR="$LOCALSTATEDIR/run/fra-flugplan"
 declare -rx DATADIR="${PRJDIR%%/htdocs/*}/htdocs/var/run/fra-flugplan"
 declare -rx FRA_FLUGPLAN_HOST="${FRA_FLUGPLAN_HOST:-fra-flugplan.local}"
 declare -rx url="https://$FRA_FLUGPLAN_HOST"
@@ -110,10 +112,10 @@ chkdep minversion mysql      "14.14"  "$(mysql --version 2>&1 || echo | sed -r '
 chkdep minversion jq         "1.5"    "$(jq --version 2>&1 || echo | sed 's/^[^0-9]*//g')"
 chkdep minversion python     "2.7.3"  "$(python --version 2>&1 | sed 's/^[^0-9]*//g')"
 
-mkdir -p "$DATADIR"
+mkdir -p "$RUNSTATEDIR"
 
 # Runways 18,99 in use
-cat <<EOF > "$DATADIR/betriebsrichtung.ini"
+cat <<EOF > "$RUNSTATEDIR/betriebsrichtung.ini"
 18 = active
 99 = active
 EOF
