@@ -411,29 +411,44 @@ form div.explainatory
 	box-sizing: border-box;
 }
 
+#specials td:first-child,
+#watchlist td:first-child {
+	display: flex;
+}
+
 #watchlist td:nth-child(1) {
 	width: 1%;	/* shrink-to-fit hint, not a real width */
 	white-space: nowrap;
 	box-sizing: border-box;
 }
 
+#specials td:nth-child(1) div,
 #watchlist td:nth-child(1) div {
-	display: inline-block;
+	/* Extend to the dimensions of the photodb image */
 	width: 13px;
 	height: 12px;
-}
-
-#watchlist td:nth-child(1) > div {
-	background-image: url("../img/camera.png");
-	background-repeat: no-repeat;
-	background-position: center;
+	display: inline-block;
 	vertical-align: middle;
 }
 
+#specials td:nth-child(1) > div:empty,
 #watchlist td:nth-child(1) > div:empty {
 	background-image: url("../img/camera-disabled.png");
 }
 
+#specials td:nth-child(1) a > div,
+#watchlist td:nth-child(1) a > div {
+	background-image: url("../img/camera.png");
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+#specials th:nth-child(1) > div,
+#specials td:nth-child(1) > div,
+#watchlist th:nth-child(1) > div,
+#watchlist td:nth-child(1) > div {
+	margin-right: 0.5em;
+}
 #watchlist td:nth-child(1) input {
 	width: 10ch;	/* definite width => this defines column 1 */
 	min-width: 6ch;
@@ -699,4 +714,78 @@ body .ui-tooltip
 fieldset .label
 {
 	min-width: 4em !important;
+}
+
+/*** specials *****************************************************************/
+
+#specials {
+	font-size: 0.8rem;
+	padding-bottom: 1em;	/* Make room for UP button, which would otherwise cover upd/del */
+}
+
+#specials div:nth-child(1) > div {
+	margin: 1em 0;
+}
+
+#specials table {
+	margin-top: 2em;
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 9pt;
+}
+
+#specials tr {
+	border-top: 1px solid #eee !important;
+}
+
+#specials th,
+#specials td {
+	vertical-align: middle;
+}
+
+#specials th {
+	padding: 0.5em 0;
+}
+
+#specials td {
+	padding: 0.2em;
+}
+
+#specials td:nth-child(2)
+{
+	white-space: normal;
+}
+
+#top {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+}
+
+#backToTop {
+	z-index: 2;
+	position: sticky;
+	float: right;
+	bottom: 0.5em;
+	width: 44px;
+	height: 44px;
+	background: url("../img/up.png");
+}
+
+#backToTop a {
+	width: 44px;
+	height: 44px;
+}
+
+#backToTop {
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.3s, visibility 0.3s;
+}
+
+#backToTop.is-visible {
+	opacity: 1;
+	visibility: visible;
 }

@@ -16,7 +16,7 @@ class WatchlistPostData
 				$postData->{$member} : [];
 
 			// Simple validation for now
-			// TODO: Use swaggest/json-schema
+			// TODO: Use swagger/json-schema
 			if (gettype($this->{$member}) !== "array")
 				throw new InvalidArgumentException("Expected array.");
 
@@ -385,6 +385,62 @@ class Watchlist
 									</tr>
 <?php
 			}
+		}
+?>
+								</tbody>
+							</table>
+<?php
+	}
+
+	public function renderList(string $photodb, string $PhotodbSearchUrl)
+	{
+		global $STRINGS;
+
+		$watchlist = $this->model->watchlist();
+
+?>
+							<table>
+								<thead>
+									<tr>
+										<th data-key="reg"><?= $STRINGS['reg'] ?></th>
+										<th data-key="comment"><?= $STRINGS['comment'] ?></th>
+									</tr>
+								</thead>
+								<tbody>
+<?php
+		foreach ($watchlist as $reg => $entry)
+		{
+?>
+									<tr>
+										<td>
+<?php
+			if (preg_match('/^\/.*\/$|[*?]/', $reg))
+			{
+?>
+											<div></div>
+<?php
+			}
+			else
+			{
+?>
+											<div>
+												<a href="<?=
+													str_replace(
+														[ '&', '{reg}' ],
+														[ '&amp;', $reg ],
+														$PhotodbSearchUrl
+													) ?>" target="<?= $photodb ?>">
+													<div></div>
+												</a>
+											</div>
+<?php
+			}
+?>
+											<?= $reg ?>
+										</td>
+										<td><?= htmlspecialchars($entry->comment) ?></td>
+									</tr>
+<?php
 		}
 ?>
 								</tbody>

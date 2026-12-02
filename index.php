@@ -25,7 +25,7 @@ function getPage(string $page)
 {
 	if (in_array(
 		$page,
-		[ "download", "help" ]
+		[ "download", "help", "specials" ]
 	))
 		return "content/{$page}.php";
 
@@ -275,6 +275,7 @@ if ('de' == $lang) {
 <script type="text/javascript" src="<?= "script/{$jqueryui}/jquery-ui{$minified}.js" ?>" defer></script>
 </head>
 <body data-lang="<?= $lang ?>">
+	<div id="top"></div>
 	<noscript>
 		<div class="noscript"><?= $STRINGS['noscript'] ?></div>
 	</noscript>

@@ -214,6 +214,9 @@ $STRINGS = array
 	'country' => 'country',
 	'aircraft' => 'aircraft',
 	'invalidrequest' => 'Invalid request.',
+	'specials' => 'Specials',
+	'specials-header' => 'List of special aircafts',
+	'specials-1' => 'Below you can find a list of special aicrafts. These are not limited to special liveries, instead they contain anything that is special to FRA - rare airlines or aircraft types that are rarely used on the route to FRA.',
 );
 
 ?>

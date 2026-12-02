@@ -214,6 +214,9 @@ $STRINGS = array
 	'country' => 'Land',
 	'aircraft' => 'Flugzeug',
 	'invalidrequest' => 'Fehlerhafte Anfrage.',
+	'specials' => 'Specials',
+	'specials-header' => 'Liste besonderer Flugzeuge',
+	'specials-1' => 'Unten stehende Liste enthält die als besonders angezeigten Flugzeuge. Hierbei handelt es sich nicht nur um Sonderbemalungen, sondern alles, was in FRA als besonders angesehen werden kann - seltene Airlines oder Flugzeugmuster, die normalerweise nicht nach FRA eingesetzt werden.',
 );
 
 ?>

@@ -82,7 +82,12 @@ if ($db)
 	<li class="sep" id="toggle-watchlist"><?= navitem('watchlist', '#') ?></li>
 <?php
 		}
-
+	}
+?>
+	<li class="sep"><?= navitem('specials', 'specials' == ($_GET['page'] ?? null) ? null : '?page=specials') ?></li>
+<?php
+	if ($user)
+	{
 		if ($user->IsMemberOf('addflights'))
 		{
 	?>
