@@ -518,7 +518,7 @@ form div.explainatory
 	padding-top: 0.5em;
 }
 
-#watchlist form button
+#watchlist button
 {
 	text-align: center;
 	background-color: transparent;
@@ -534,7 +534,7 @@ form div.explainatory
 	-webkit-box-shadow: 2px 2px 3px #ddd;
 }
 
-#watchlist form button:active
+#watchlist button:active
 {
 	border-top: solid 1px #aaa;
 	border-left: solid 1px #aaa;
@@ -542,77 +542,75 @@ form div.explainatory
 	-webkit-box-shadow: 2px 2px 3px #eee;
 }
 
-#watchlist form button.add
+#watchlist button.add
 {
 	background-image: url("../img/add.png") ;
 }
 
-#watchlist form button.del
+#watchlist button.del
 {
 	background-image: url("../img/trash.png");
 }
 
-#watchlist form button.del:disabled
+#watchlist button.del:disabled
 {
 	background-image: url("../img/trash-disabled.png");
 }
 
-#watchlist form input:disabled {
+#watchlist input:disabled {
 	color: #aaa !important;
 	background-color: #ddd;
 }
 
-#watchlist form table,
-#watchlist form th,
-#watchlist form td
+#watchlist table
 {
 	font-size: 8pt;
 	padding: 0 2px;
 }
 
-#watchlist form tr[data-submit="del"] input {
+#watchlist tr[data-submit="del"] input {
 	text-decoration: line-through;
 	color: #ccc;
 }
 
-#watchlist form td
+#watchlist td
 {
 	align-items: center;
 }
 
-#watchlist form td:first-child {
+#watchlist td:first-child {
 	display: flex;
 }
 
-#watchlist form tr > th div,
-#watchlist form tr > td div {
+#watchlist th div,
+#watchlist td div {
 	/* Extend to the dimensions of the photodb image */
 	width: 13px;
 	height: 12px;
 	display: inline-block;
 }
 
-#watchlist form tr > th > div,
-#watchlist form tr > td > div {
+#watchlist th > div,
+#watchlist td > div {
 	margin-right: 0.5em;
 }
 
-#watchlist form tr > td a div {
+#watchlist td a div {
 	background-image: url("../img/camera.png");
 }
 
-#watchlist form tr > td > div:empty {
+#watchlist td > div:empty {
 	background-image: url("../img/camera-disabled.png");
 	background-repeat: no-repeat;
 	background-position: center;
 }
 
-#watchlist form input[type=text]
+#watchlist input[type=text]
 {
 	border: 1px solid grey;
 }
 
-#watchlist form input[type=text].comment
+#watchlist input[type=text].comment
 {
 	width: 20em;
 }
@@ -622,7 +620,7 @@ form div.explainatory
 	visibility: hidden;
 }
 
-#watchlist form input[type=submit] {
+#watchlist input[type=submit] {
 	margin-top: 1em;
 }
 
@@ -786,11 +784,6 @@ body .ui-tooltip
 #each div
 {
 	margin: 0.5em 0 0 2em;
-}
-
-.shrink
-{
-	min-width: auto !important;
 }
 
 #addflight_interval

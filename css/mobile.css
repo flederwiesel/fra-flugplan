@@ -391,50 +391,50 @@ form div.explainatory
 	border-collapse: collapse;
 }
 
-#watchlist form table tr[data-submit="del"] input {
+#watchlist tr[data-submit="del"] input {
 	text-decoration: line-through;
 	color: #ccc;
 }
 
-#watchlist form table th {
+#watchlist th {
 	font-size: 80%;
 }
 
-#watchlist form table th,
-#watchlist form table td {
+#watchlist th,
+#watchlist td {
 	padding: .1rem;
 	text-align: center;
 	vertical-align: middle;
 }
 
-#watchlist form table td input {
+#watchlist td input {
 	box-sizing: border-box;
 }
 
-#watchlist form table td:nth-child(1) {
+#watchlist td:nth-child(1) {
 	width: 1%;	/* shrink-to-fit hint, not a real width */
 	white-space: nowrap;
 	box-sizing: border-box;
 }
 
-#watchlist form table td:nth-child(1) div {
+#watchlist td:nth-child(1) div {
 	display: inline-block;
 	width: 13px;
 	height: 12px;
 }
 
-#watchlist form table td:nth-child(1) > div {
+#watchlist td:nth-child(1) > div {
 	background-image: url("../img/camera.png");
 	background-repeat: no-repeat;
 	background-position: center;
 	vertical-align: middle;
 }
 
-#watchlist form table td:nth-child(1) > div:empty {
+#watchlist td:nth-child(1) > div:empty {
 	background-image: url("../img/camera-disabled.png");
 }
 
-#watchlist form table td:nth-child(1) input {
+#watchlist td:nth-child(1) input {
 	width: 10ch;	/* definite width => this defines column 1 */
 	min-width: 6ch;
 	max-width: 10ch;
@@ -454,14 +454,14 @@ form div.explainatory
 	white-space: nowrap;
 }
 
-#watchlist form button,
-#watchlist form input[type=checkbox] {
+#watchlist button,
+#watchlist input[type=checkbox] {
 	display: block;	/* block box -> td's vertical-align:middle centres it */
 	margin: 0 auto;
 	padding: 0;
 }
 
-#watchlist form button
+#watchlist button
 {
 	box-sizing: border-box;	/* 16px TOTAL, borders included */
 	background-color: transparent;
@@ -477,7 +477,7 @@ form div.explainatory
 	-webkit-box-shadow: 2px 2px 3px #ddd;
 }
 
-#watchlist form button:active
+#watchlist button:active
 {
 	border-top: solid 1px #aaa;
 	border-left: solid 1px #aaa;
@@ -485,26 +485,26 @@ form div.explainatory
 	-webkit-box-shadow: 2px 2px 3px #eee;
 }
 
-#watchlist form button.add
+#watchlist button.add
 {
 	background-image: url("../img/add.png");
 }
 
-#watchlist form button.del
+#watchlist button.del
 {
 	background-image: url("../img/trash.png");
 }
 
-#watchlist form button.del:disabled {
+#watchlist button.del:disabled {
 	background-image: url("../img/trash-disabled.png");
 }
 
-#watchlist form input:disabled {
+#watchlist input:disabled {
 	color: #aaa !important;
 	background-color: #ddd;
 }
 
-#watchlist form input[type=submit]
+#watchlist input[type=submit]
 {
 	margin: 1rem 0 0 0;
 }
