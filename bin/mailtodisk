@@ -108,7 +108,8 @@ else
 		[[ $line ]] || break
 
 		if [[ ${line:0:4} == 'To: ' ]]; then
-			if [[ $line =~ ^To:\ ([a-z0-9.-]+@[a-z0-9.-]+\.[a-z]+)$ ]]; then
+			if [[ $line =~ ^To:\ ([a-z0-9.-]+@[a-z0-9.-]+\.[a-z]+)$ ||
+			      $line =~ ^To:\ .*\ \<([a-z0-9.-]+@[a-z0-9.-]+\.[a-z]+)\>$ ]]; then
 				to="${BASH_REMATCH[1]}"
 			else
 				echo "Expected user@domain.tld, found \`$to\`." >&2
