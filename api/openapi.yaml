@@ -1,0 +1,205 @@
+openapi: 3.0.4
+
+info:
+  title: FRA-Flugplan API
+  description: This is an early draft and should not be used for production level ops.
+  version: "0.0.0"
+  license:
+    name: AGPL-3.0 license
+    url: https://github.com/flederwiesel/fra-flugplan?tab=AGPL-3.0-1-ov-file
+
+servers:
+  - url: https://fra-flugplan.local/api/
+    description: dev
+  - url: https://fra-flugplan.de/api/
+    description: prod
+
+tags:
+  - name: specials
+    description: |
+      Special aircrafts in regard to FRA - not only special liveries, also
+      rare airlines or aircraft types that can rarely be seen here.
+
+      Organized as _shared watchlist_, therefore related endpoints
+      refer to `/watchlist/shared`.
+
+paths:
+  /watchlist/shared:
+    get:
+      summary: Request shared watchlist.
+      description: >
+        Return the complete shared watchlist.
+      tags:
+        - specials
+      responses:
+        200:
+          description: List of `reg` → `comment`
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reg:
+                    type: string
+                  comment:
+                    type: string
+        500:
+          $ref: "#/components/responses/ServerError"
+    post:
+      summary: Request addition to shared watchlist.
+      description: >
+        Suggest an addition to the shared watchlist,
+        triggering an email being sent to the administrator.
+      tags:
+        - specials
+      requestBody:
+        description: Registration, comment, evidence.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reg:
+                  type: string
+                comment:
+                  type: string
+                evidence:
+                  type: string
+              required:
+                - reg
+                - comment
+                - evidence
+            example:
+              reg: D-AIRY
+              comment: Lufthansa - "Die Maus"
+              evidence: |
+                Sticker from "Die Sendung mit der Maus" on port side:
+                https://www.jetphotos.com/showphotos.php?search-type=Advanced&keywords-type=reg&keywords-contain=0&sort-order=2&keywords=D-AIRY
+      responses:
+        204:
+          description: Request has been accepted, email was sent.
+        400:
+          $ref: "#/components/responses/BadRequest"
+        500:
+          $ref: "#/components/responses/ServerError"
+    patch:
+      summary: Request update of an entry in the shared watchlist.
+      description: >
+        Suggest an update of an entry in the shared watchlist,
+        triggering an email being sent to the administrator.
+      tags:
+        - specials
+      requestBody:
+        description: Old and new registration, comment, evidence.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                prev:
+                  type: string
+                reg:
+                  type: string
+                comment:
+                  type: string
+                evidence:
+                  type: string
+              required:
+                - prev
+                - reg
+                - comment
+                - evidence
+            example:
+              prev: D-AIYR
+              reg: D-AIRY
+              comment: Lufthansa - "Die Maus"
+              evidence: |
+                Fix typo:
+
+                -D-AIYR
+                +D-AIRY
+
+                https://www.jetphotos.com/showphotos.php?search-type=Advanced&keywords-type=reg&keywords-contain=0&sort-order=2&keywords=D-AIRY
+      responses:
+        204:
+          description: Request has been accepted, email was sent.
+        400:
+          $ref: "#/components/responses/BadRequest"
+        500:
+          $ref: "#/components/responses/ServerError"
+    delete:
+      summary: Request removal of an entry in the shared watchlist.
+      description: >
+        Suggest removal of an entry in the shared watchlist,
+        triggering an email being sent to the administrator.
+      tags:
+        - specials
+      requestBody:
+        description: Registration, evidence.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reg:
+                  type: string
+                evidence:
+                  type: string
+              required:
+                - reg
+                - evidence
+            example:
+              reg: D-AIRY
+              evidence: |
+                Sticker removed:
+                https://www.jetphotos.com/showphotos.php?search-type=Advanced&keywords-type=reg&keywords-contain=0&sort-order=2&keywords=D-AIRY
+      responses:
+        204:
+          description: Request has been accepted, email was sent.
+        400:
+          $ref: "#/components/responses/BadRequest"
+        500:
+          $ref: "#/components/responses/ServerError"
+
+components:
+  responses:
+    # Errors
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+            example:
+              code: 400
+              message: Bad request
+    ServerError:
+      description: Server error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+            example:
+              code: 500
+              message: Server error
+  schemas:
+    Error:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
+        ref:
+          type: string
+          description: |
+            Unique ID referencing the internal info in the server logs
+            (i.e. timestamp, complete error message, stack trace).
+      required:
+        - code
+        - message
+        - ref

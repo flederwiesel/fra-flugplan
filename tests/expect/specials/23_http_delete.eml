@@ -1,0 +1,9 @@
+Date: Day, 0 Month 0000 00:00:00 +0000
+To: flugplan-admin@example.com
+Subject: Remove special aircraft
+From: FRA-Flugplan <noreply@fra-flugplan.de>
+Content-type: text/plain; charset=UTF-8
+
+-D-AIRY
+none
+======================================================

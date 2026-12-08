@@ -139,6 +139,9 @@ rsync -av \
 --exclude="*.pdn" \
 --filter="+ .config" \
 --filter="+ .htaccess" \
+--filter="+ api/" \
+--filter="+ api/.htaccess" \
+--filter="+ api/specials.php" \
 --filter="+ apple-touch-icon.png" \
 --filter="+ classes/" \
 --filter="+ classes/*" \

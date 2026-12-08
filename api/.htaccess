@@ -1,0 +1,48 @@
+# /fra-flugplan/api/.htaccess
+
+#//Prevent viewing of .htaccess file
+<Files .htaccess>
+	order allow,deny
+	deny from all
+</Files>
+
+#//Prevent directory listings
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+	RewriteCond %{REQUEST_METHOD} =GET
+	RewriteRule ^watchlist/shared/?$ watchlist.php?uid=-1 [L]
+
+	RewriteCond %{REQUEST_METHOD} !=GET
+	RewriteRule ^watchlist/shared/?$ specials.php
+</IfModule>
+
+# === Uncomment the following and add to the server's `vhost.conf` ===
+
+# # Required by the VSCode OpenApi extension preflight check:
+# # Send Headers to handle CORS, as the request of the extension originates
+# # from "vscode-webview://<random>".
+# # See "https://enable-cors.org/server_apache.html" for details.
+# <IfModule mod_headers.c>
+# 	SetEnvIf Origin "^(https://fra-flugplan\.local|vscode-webview://.+)$" ORIGIN_MATCH=$0
+
+# 	# CORS headers for all requests matching Origin
+# 	Header always set Access-Control-Allow-Origin "%{ORIGIN_MATCH}e" env=ORIGIN_MATCH
+# 	Header always set Vary "Origin" env=ORIGIN_MATCH
+
+# 	# Preflight OPTIONS request handling
+# 	<If "%{REQUEST_METHOD} == 'OPTIONS'">
+# 		Header always set Access-Control-Allow-Headers "Authorization, Content-Length, Content-Type"
+# 		Header always set Access-Control-Allow-Methods "DELETE, GET, OPTIONS, PATCH, POST, PUT"
+# 		Header always set Access-Control-Max-Age "86400"
+
+# 		<IfModule mod_rewrite.c>
+# 			# Return 204 No Content for preflight
+# 			RewriteEngine On
+# 			RewriteCond %{REQUEST_METHOD} OPTIONS
+# 			RewriteRule ^(.*)$ $1 [R=204,L]
+# 		</IfModule>
+# 	</If>
+# </IfModule>
