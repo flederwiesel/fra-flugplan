@@ -170,6 +170,14 @@ input[type=reset]:disabled
 	background-color: white !important;
 }
 
+input,
+textarea {
+	font-size: inherit;
+	font-weight: inherit;
+	text-decoration: none;
+	font-family: inherit;
+}
+
 td, th
 {
 	white-space: nowrap;
@@ -518,20 +526,24 @@ form div.explainatory
 	padding-top: 0.5em;
 }
 
-#watchlist button
+#specials table button,
+#watchlist table button
 {
-	text-align: center;
 	background-color: transparent;
 	background-position: center;
 	background-repeat: no-repeat;
-	width: 20px;
-	height: 20px;
 	border: none;
 	border-top:    solid 1px #eee;
 	border-left:   solid 1px #eee;
 	border-radius: 3px;
 	box-shadow: 2px 2px 3px #ddd;
 	-webkit-box-shadow: 2px 2px 3px #ddd;
+}
+
+#specials table button,
+#watchlist table button {
+	width: 20px;
+	height: 20px;
 }
 
 #watchlist button:active
@@ -542,19 +554,23 @@ form div.explainatory
 	-webkit-box-shadow: 2px 2px 3px #eee;
 }
 
-#watchlist button.add
+button.add
 {
-	background-image: url("../img/add.png") ;
+	background-image: url("../img/add.png");
 }
 
-#watchlist button.del
+button.del
 {
 	background-image: url("../img/trash.png");
 }
 
-#watchlist button.del:disabled
-{
+button.del:disabled {
 	background-image: url("../img/trash-disabled.png");
+}
+
+button.upd
+{
+	background-image: url("../img/edit.png");
 }
 
 #watchlist input:disabled {
@@ -578,11 +594,6 @@ form div.explainatory
 	align-items: center;
 }
 
-#specials td:first-child,
-#watchlist td:first-child {
-	display: flex;
-}
-
 #specials th:nth-child(1) div,
 #specials td:nth-child(1) div,
 #watchlist th:nth-child(1) div,
@@ -603,7 +614,10 @@ form div.explainatory
 
 #specials td:nth-child(1) a > div,
 #watchlist td:nth-child(1) a > div {
+	display: block;
 	background-image: url("../img/camera.png");
+	background-repeat: no-repeat;
+	background-position: center;
 }
 
 #specials th:nth-child(1) > div,
@@ -611,6 +625,13 @@ form div.explainatory
 #watchlist th:nth-child(1) > div,
 #watchlist td:nth-child(1) > div {
 	margin-right: 0.5em;
+}
+
+#specials th:nth-child(3),
+#specials td:nth-child(3),
+#specials th:nth-child(4),
+#specials td:nth-child(4) {
+	width: 24px;
 }
 
 #watchlist input[type=text]
@@ -827,6 +848,17 @@ fieldset .label
 	border-top: 1px solid #eee !important;
 }
 
+#specials tr.upd td {
+	color: #7F7F00;
+	font-weight: bold;
+	font-style: italic;
+}
+
+#specials tr.del td {
+	color: #ccc;
+	text-decoration: line-through;
+}
+
 #specials th,
 #specials td {
 	vertical-align: middle;
@@ -838,6 +870,120 @@ fieldset .label
 
 #specials td {
 	padding: 0.2em 0;
+}
+
+#specials dialog {
+	width: 48em;
+	border: none;
+	border-radius: 4px;
+}
+
+/* Default=hidden */
+#specials dialog h4 .add,
+#specials dialog h4 .del,
+#specials dialog h4 .upd {
+	display: none;
+}
+
+#specials dialog h4 .show {
+	display: block !important;
+}
+
+#specials dialog .status {
+	display: none;
+	padding: 1em 0.5em;
+}
+
+#specials dialog .visible {
+	display: block;
+}
+
+/* First div after h4 -> "form" */
+#specials dialog h4 + div div {
+	margin: 1em 0;
+}
+
+#specials dialog div.hidden {
+	display: none;
+}
+
+#specials dialog label {
+	display: block;
+	margin-bottom: .2em;
+}
+
+#specials dialog input {
+	width: stretch;
+	width: -moz-available;
+	width: -webkit-fill-available;
+}
+
+#specials dialog textarea {
+	width: stretch;
+	width: -moz-available;
+	width: -webkit-fill-available;
+	min-height: 16em;
+}
+
+#specials dialog button[name=cancel],
+#specials dialog button[name=submit] {
+	display: inline;
+	margin: 0;
+	padding: 0.2em 1em;
+}
+
+/* button area */
+#specials dialog > div.button-anchor {
+	display: flex !important;
+}
+
+#specials dialog > div.button-anchor div {
+	margin: 0.2em auto;
+}
+
+#inflight {
+	position: fixed;
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
+	background: url("../img/ani.gif") center no-repeat;
+}
+
+#inflight.hidden {
+	display: none;
+}
+
+#snackbar {
+	display: none;
+	z-index: 3;
+	position: fixed;
+	align-items: center;
+	width: 48em;
+	left: calc(50vw - 48em / 2);
+	bottom: 1em;
+	padding: 0.2em;
+	border-radius: 4px;
+	box-shadow: 4px 2px 6px #AAA;
+	-webkit-box-shadow: 4px 2px 6px #AAA;
+	text-align: center;
+}
+
+#snackbar.visible {
+	display: flex;
+	animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+#snackbar div {
+	flex: fit-content;
+	padding: 0.5em 1em;
+	vertical-align: middle;
+}
+
+#snackbar div.close {
+	width: 20px;
+	height: 20px;
+	background: url("../img/close.png") center no-repeat;
 }
 
 #top {

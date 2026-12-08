@@ -404,6 +404,8 @@ class Watchlist
 									<tr>
 										<th data-key="reg"><?= $STRINGS['reg'] ?></th>
 										<th data-key="comment"><?= $STRINGS['comment'] ?></th>
+										<th></th>
+										<th><button id="add" class="add" data-action="add"></button></th>
 									</tr>
 								</thead>
 								<tbody>
@@ -439,6 +441,8 @@ class Watchlist
 											<?= $reg ?>
 										</td>
 										<td><?= htmlspecialchars($entry->comment) ?></td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 <?php
 		}

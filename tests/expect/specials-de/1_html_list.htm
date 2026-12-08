@@ -66,12 +66,16 @@ Live Flugplan</h3>
 <div id="specials">
 	<div>
 		<div>Unten stehende Liste enthält die als besonders angezeigten Flugzeuge. Hierbei handelt es sich nicht nur um Sonderbemalungen, sondern alles, was in FRA als besonders angesehen werden kann - seltene Airlines oder Flugzeugmuster, die normalerweise nicht nach FRA eingesetzt werden.</div>
+		<div>Hier können auch Vorschläge zum Hinzufügen, Ändern oder Löschen aus der Liste gemacht werden. Bitte zuvor die Liste prüfen.</div>
+		<div class="b">Änderungen sind erst nach Freigabe sichtbar.</div>
 	</div>
 							<table>
 								<thead>
 									<tr>
 										<th data-key="reg">Reg</th>
 										<th data-key="comment">Kommentar</th>
+										<th></th>
+										<th><button id="add" class="add" data-action="add"></button></th>
 									</tr>
 								</thead>
 								<tbody>
@@ -84,6 +88,8 @@ Live Flugplan</h3>
 											</div>
 											4R-ALH										</td>
 										<td>Sri Lankan - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -94,6 +100,8 @@ Live Flugplan</h3>
 											</div>
 											4X-EDF										</td>
 										<td>El Al Israel Airlines - B789 - &quot;Retro&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -104,6 +112,8 @@ Live Flugplan</h3>
 											</div>
 											7T-VLB										</td>
 										<td>Air Algérie - A339</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -114,6 +124,8 @@ Live Flugplan</h3>
 											</div>
 											9A-CAS										</td>
 										<td>Croatia Airlines - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -124,6 +136,8 @@ Live Flugplan</h3>
 											</div>
 											9A-CTI										</td>
 										<td>Croatia Airlines - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -134,6 +148,8 @@ Live Flugplan</h3>
 											</div>
 											9A-CTO										</td>
 										<td>Croatia Airlines - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -144,6 +160,8 @@ Live Flugplan</h3>
 											</div>
 											9M-MTE										</td>
 										<td>Malaysia Airlines - A333</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -154,6 +172,8 @@ Live Flugplan</h3>
 											</div>
 											9M-MTM										</td>
 										<td>Malaysia Airlines - A333</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -164,6 +184,8 @@ Live Flugplan</h3>
 											</div>
 											9M-MTO										</td>
 										<td>Malaysia Airlines - A333</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -174,6 +196,8 @@ Live Flugplan</h3>
 											</div>
 											9V-SWI										</td>
 										<td>Singapore Airlines - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -184,6 +208,8 @@ Live Flugplan</h3>
 											</div>
 											9V-SWJ										</td>
 										<td>Singapore Airlines - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -194,6 +220,8 @@ Live Flugplan</h3>
 											</div>
 											9V-SWM										</td>
 										<td>Singapore Airlines - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -204,6 +232,8 @@ Live Flugplan</h3>
 											</div>
 											A6-EOE										</td>
 										<td>Emirates - &quot;Arsenal Premier League Winner&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -214,6 +244,8 @@ Live Flugplan</h3>
 											</div>
 											A6-EQH										</td>
 										<td>Emirates - &quot;This Flag Will Always Fly&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -224,6 +256,8 @@ Live Flugplan</h3>
 											</div>
 											A6-EXR										</td>
 										<td>Emirates - &quot;This Flag Will Always Fly&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -234,6 +268,8 @@ Live Flugplan</h3>
 											</div>
 											A7-AHL										</td>
 										<td>Qatar Airways - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -244,6 +280,8 @@ Live Flugplan</h3>
 											</div>
 											A7-ALZ										</td>
 										<td>Qatar Airways - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -254,6 +292,8 @@ Live Flugplan</h3>
 											</div>
 											A7-ANE										</td>
 										<td>Qatar Airways - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -264,6 +304,8 @@ Live Flugplan</h3>
 											</div>
 											A7-BAA										</td>
 										<td>Qatar Airways - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -274,6 +316,8 @@ Live Flugplan</h3>
 											</div>
 											A7-BAB										</td>
 										<td>Qatar Airways - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -284,6 +328,8 @@ Live Flugplan</h3>
 											</div>
 											A7-BAC										</td>
 										<td>Qatar Airways - Retro &quot;25th Anniversary&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -294,6 +340,8 @@ Live Flugplan</h3>
 											</div>
 											A7-BAF										</td>
 										<td>Qatar Airways - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -304,6 +352,8 @@ Live Flugplan</h3>
 											</div>
 											A7-BAG										</td>
 										<td>Qatar Airways - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -314,6 +364,8 @@ Live Flugplan</h3>
 											</div>
 											A7-BED										</td>
 										<td>Qatar Airways - &quot;Champions League&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -324,6 +376,8 @@ Live Flugplan</h3>
 											</div>
 											A7-BEG										</td>
 										<td>Qatar Airways - &quot;Formula 1&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -334,6 +388,8 @@ Live Flugplan</h3>
 											</div>
 											A7-BEH										</td>
 										<td>Qatar Airways - &quot;FIFA&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -344,6 +400,8 @@ Live Flugplan</h3>
 											</div>
 											A7-BOC										</td>
 										<td>Qatar Airways - Retro &quot;white&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -354,6 +412,8 @@ Live Flugplan</h3>
 											</div>
 											A9C-FG										</td>
 										<td>Gulf Air - B789 - Retro &quot;75 Years&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -364,6 +424,8 @@ Live Flugplan</h3>
 											</div>
 											A9C-NB										</td>
 										<td>Gulf Air - Retro &quot;75 Years&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -374,6 +436,8 @@ Live Flugplan</h3>
 											</div>
 											A9C-XA										</td>
 										<td>Gulf Air - Retro &quot;75 Years&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -384,6 +448,8 @@ Live Flugplan</h3>
 											</div>
 											B-17812										</td>
 										<td>Eva Air - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -394,6 +460,8 @@ Live Flugplan</h3>
 											</div>
 											B-18311										</td>
 										<td>China Airlines - SkyTeam</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -404,6 +472,8 @@ Live Flugplan</h3>
 											</div>
 											B-2032										</td>
 										<td>Air China - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -414,6 +484,8 @@ Live Flugplan</h3>
 											</div>
 											B-2447										</td>
 										<td>Air China - Boeing 747</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -424,6 +496,8 @@ Live Flugplan</h3>
 											</div>
 											B-2472										</td>
 										<td>Air China - Boeing 747</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -434,6 +508,8 @@ Live Flugplan</h3>
 											</div>
 											B-2475										</td>
 										<td>Air China - Boeing 747</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -444,6 +520,8 @@ Live Flugplan</h3>
 											</div>
 											B-2476										</td>
 										<td>Air China - Boeing 747</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -454,6 +532,8 @@ Live Flugplan</h3>
 											</div>
 											B-308M										</td>
 										<td>Air China - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -464,6 +544,8 @@ Live Flugplan</h3>
 											</div>
 											B-32F0										</td>
 										<td>Shenzhen Airlines - &quot;Amazing Shenzhen&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -474,6 +556,8 @@ Live Flugplan</h3>
 											</div>
 											B-5908										</td>
 										<td>China Eastern Airlines - SkyTeam</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -484,6 +568,8 @@ Live Flugplan</h3>
 											</div>
 											B-5912										</td>
 										<td>Air China - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -494,6 +580,8 @@ Live Flugplan</h3>
 											</div>
 											B-5949										</td>
 										<td>China Eastern Airlines - SkyTeam</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -504,6 +592,8 @@ Live Flugplan</h3>
 											</div>
 											B-6076										</td>
 										<td>Air China - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -514,6 +604,8 @@ Live Flugplan</h3>
 											</div>
 											B-6538										</td>
 										<td>China Eastern Airlines - SkyTeam</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -524,6 +616,8 @@ Live Flugplan</h3>
 											</div>
 											B-KPD										</td>
 										<td>Cathay Pacific Airways - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -534,6 +628,8 @@ Live Flugplan</h3>
 											</div>
 											B-KQI										</td>
 										<td>Cathay Pacific Airways - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -544,6 +640,8 @@ Live Flugplan</h3>
 											</div>
 											B-KQL										</td>
 										<td>Cathay Pacific Airways - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -554,6 +652,8 @@ Live Flugplan</h3>
 											</div>
 											B-KQM										</td>
 										<td>Cathay Pacific Airways - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -564,6 +664,8 @@ Live Flugplan</h3>
 											</div>
 											B-KQN										</td>
 										<td>Cathay Pacific Airways - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -574,6 +676,8 @@ Live Flugplan</h3>
 											</div>
 											B-LJE										</td>
 										<td>Cathay Pacific Cargo - Retro &quot;80th Anniversary&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -584,6 +688,8 @@ Live Flugplan</h3>
 											</div>
 											B-LRJ										</td>
 										<td>Cathay Pacific - Retro &quot;80th Anniversary&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -594,6 +700,8 @@ Live Flugplan</h3>
 											</div>
 											C-GEGI										</td>
 										<td>Air Canada - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -604,6 +712,8 @@ Live Flugplan</h3>
 											</div>
 											C-GEGP										</td>
 										<td>Air Canada - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -614,6 +724,8 @@ Live Flugplan</h3>
 											</div>
 											C-GHLM										</td>
 										<td>Air Canada - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -624,6 +736,8 @@ Live Flugplan</h3>
 											</div>
 											C-GOFV										</td>
 										<td>Air Canada - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -634,6 +748,8 @@ Live Flugplan</h3>
 											</div>
 											C-GXZD										</td>
 										<td>Air Canada - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -644,6 +760,8 @@ Live Flugplan</h3>
 											</div>
 											CN-RGJ										</td>
 										<td>Royal Air Maroc - oneworld</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -654,6 +772,8 @@ Live Flugplan</h3>
 											</div>
 											CS-TJR										</td>
 										<td>TAP - Retro</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -664,6 +784,8 @@ Live Flugplan</h3>
 											</div>
 											CS-TOH										</td>
 										<td>TAP - A339 - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -674,6 +796,8 @@ Live Flugplan</h3>
 											</div>
 											CS-TON										</td>
 										<td>TAP Air Portugal - A332</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -684,6 +808,8 @@ Live Flugplan</h3>
 											</div>
 											CS-TOO										</td>
 										<td>TAP Air Portugal - A332</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -694,6 +820,8 @@ Live Flugplan</h3>
 											</div>
 											CS-TOP										</td>
 										<td>TAP Air Portugal - A332</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -704,6 +832,8 @@ Live Flugplan</h3>
 											</div>
 											CS-TUK										</td>
 										<td>TAP - A339 - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -714,6 +844,8 @@ Live Flugplan</h3>
 											</div>
 											CS-TUT										</td>
 										<td>TAP - A339 - Retro</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -724,6 +856,8 @@ Live Flugplan</h3>
 											</div>
 											CS-TVF										</td>
 										<td>TAP - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -734,6 +868,8 @@ Live Flugplan</h3>
 											</div>
 											D-ABKM										</td>
 										<td>TUI - &quot;TUI Blue Hotels&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -744,6 +880,8 @@ Live Flugplan</h3>
 											</div>
 											D-ABKN										</td>
 										<td>TUI - &quot;Robinson Club&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -754,6 +892,8 @@ Live Flugplan</h3>
 											</div>
 											D-ABPU										</td>
 										<td>Lufthansa - &quot;100 Years&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -764,6 +904,8 @@ Live Flugplan</h3>
 											</div>
 											D-ABYN										</td>
 										<td>Lufthansa - &quot;100 Years&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -774,6 +916,8 @@ Live Flugplan</h3>
 											</div>
 											D-ABYT										</td>
 										<td>Lufthansa - Retro &quot;70s&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -784,6 +928,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIBH										</td>
 										<td>Lufthansa - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -794,6 +940,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIBI										</td>
 										<td>Lufthansa - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -804,6 +952,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIBJ										</td>
 										<td>Lufthansa - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -814,6 +964,8 @@ Live Flugplan</h3>
 											</div>
 											D-AICH										</td>
 										<td>Condor - Retro</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -824,6 +976,8 @@ Live Flugplan</h3>
 											</div>
 											D-AICS										</td>
 										<td>Condor - Breast Cancer Awareness</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -834,6 +988,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIEM										</td>
 										<td>Lufthansa - 100th Anniversary &quot;A Century Since Takeoff&quot; / Employees</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -844,6 +1000,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIEP										</td>
 										<td>Lufthansa - &quot;@helpalliance&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -854,6 +1012,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIEQ										</td>
 										<td>Lufthansa - 600th Airbus Aircraft</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -864,6 +1024,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIFA										</td>
 										<td>Lufthansa - &quot;100 Years&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -874,6 +1036,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIGN										</td>
 										<td>Lufthansa - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -884,6 +1048,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIGP										</td>
 										<td>Lufthansa -  Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -894,6 +1060,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIGV										</td>
 										<td>Lufthansa - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -904,6 +1072,8 @@ Live Flugplan</h3>
 											</div>
 											D-AILS										</td>
 										<td>Lufthansa - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -914,6 +1084,8 @@ Live Flugplan</h3>
 											</div>
 											D-AILT										</td>
 										<td>Lufthansa - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -924,6 +1096,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIMH										</td>
 										<td>Lufthansa - &quot;100 years&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -934,6 +1108,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIND										</td>
 										<td>Lufthansa - &quot;100 years&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -944,6 +1120,8 @@ Live Flugplan</h3>
 											</div>
 											D-AING										</td>
 										<td>Lufthansa - &quot;100 years&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -954,6 +1132,8 @@ Live Flugplan</h3>
 											</div>
 											D-AINY										</td>
 										<td>Lovehansa</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -964,6 +1144,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIRY										</td>
 										<td>Lufthansa - &quot;Die Maus&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -974,6 +1156,8 @@ Live Flugplan</h3>
 											</div>
 											D-AISZ										</td>
 										<td>Lufthansa - Retro &quot;Super Star&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -984,6 +1168,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIUA										</td>
 										<td>Lufthansa - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -994,6 +1180,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIXL										</td>
 										<td>Lufthansa - &quot;100 years&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -1004,6 +1192,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIZH										</td>
 										<td>Lufthansa - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -1014,6 +1204,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIZM										</td>
 										<td>Lufthansa - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -1024,6 +1216,8 @@ Live Flugplan</h3>
 											</div>
 											D-AIZN										</td>
 										<td>Lufthansa - Star Alliance</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -1034,6 +1228,8 @@ Live Flugplan</h3>
 											</div>
 											D-AMAH										</td>
 										<td>TUI - &quot;50 Years Hapag Lloyd&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -1044,6 +1240,8 @@ Live Flugplan</h3>
 											</div>
 											D-ASGE										</td>
 										<td>Condor - Eintracht Frankfurt</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 									<tr>
 										<td>
@@ -1054,11 +1252,55 @@ Live Flugplan</h3>
 											</div>
 											D-ATUZ										</td>
 										<td>TUI - &quot;RIU Hotels&quot;</td>
+										<td><button type="button" class="upd" data-action="upd"></button></td>
+										<td><button type="button" class="del" data-action="del"></button></td>
 									</tr>
 								</tbody>
 							</table>
+	<dialog id="dialog">
+		<h4>
+			<span class="add">Flugzeug hinzufügen</span>
+			<span class="del">Flugzeug entfernen</span>
+			<span class="upd">Flugzeug aktualisieren</span>
+		</h4>
+		<div>
+			<div class="status"></div>
+			<div>
+				<label for="reg">Reg</label>
+				<input type="text" name="reg" placeholder="z.B. D-AIRY" autofocus></input>
+			</div>
+			<div>
+				<label for="comment">Kommentar</label>
+				<input type="text" name="comment" placeholder="z.B. Lufthansa - &quot;Die Maus&quot;"></input>
+			</div>
+			<div>
+				<label for="evidence">Beleg</label>
+				<textarea name="evidence" placeholder="Hier Beschreibung einfügen, warum dieses Flugzeug besonders ist (oder warum nichht mehr) und woher die Information stammt.
+
+Das kann ein Link auf Presseartikel sein oder ein aktuelles Bild aus einer der Fotodatabanken (JetPhotos, Planepictures, etc).
+This may be a link to a press article or the most recent photo in one of the aviation photo databases.
+
+Z.B.
+---
+Aufkleber &quot;Sendung mit der Maus&quot;
+https://planespotters.net/photos/reg/D-AIRY"></textarea>
+			</div>
+		</div>
+		<div class="button-anchor">
+			<div>
+				<button name="cancel" commandfor="dialog" command="close">Abbrechen</button>
+				<button name="submit">Absenden</button>
+			</div>
+		</div>
+		<div id="inflight" class="hidden"></div>
+	</dialog>
+	<div id="snackbar" class="success">
+		<div>Die Anfrage wurde erfolgreich gesendet und wartet nun auf Freigabe.</div>
+		<div class="close"></div>
+	</div>
 </div>
 <a href="#top"><div id="backToTop"></div></a>
+<script type="text/javascript" src="script/specials.js" async></script>
 			</div>
 		</div>
 	</div>

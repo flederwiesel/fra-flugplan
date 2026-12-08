@@ -65,7 +65,6 @@ $STRINGS = array
 	'hintnumchars' => 'At least %lu, at most %lu characters',
 	'language' => 'Language',
 	'and' => 'and',
-	'or' => 'or',
 	'passwd-min' => 'Password must consist of %u or more characters',
 	'passwd-letter' => '%%s at least one letter',
 	'passwd-upper' => '%%s at least one upper case letter',
@@ -80,6 +79,7 @@ $STRINGS = array
 	'passwdencrypted' => 'Your password is stored in encrypted form, so it cannot be retrieved. '.
 		'However, you can request a reset token, which will be sent to your registered e-mail address.',
 	'submit' => 'Submit',
+	'cancel' => 'Cancel',
 	'changepasswd' => 'Change password',
 	'token' => 'Token',
 	'tokenemail' => 'A combination of 64 numbers/letters from your registration e-mail.',
@@ -217,6 +217,25 @@ $STRINGS = array
 	'specials' => 'Specials',
 	'specials-header' => 'List of special aircafts',
 	'specials-1' => 'Below you can find a list of special aicrafts. These are not limited to special liveries, instead they contain anything that is special to FRA - rare airlines or aircraft types that are rarely used on the route to FRA.',
+	'specials-2' => 'You can request to add, modify or delete entries. Please check the list before posting suggestions.',
+	'specials-3' => 'Changes will be applied after they have been reviewed.',
+	'specials-add' => 'Add special aircraft',
+	'specials-del' => 'Remove special aircraft',
+	'specials-upd' => 'Update special aircraft',
+	'reg-placeholder' => 'e.g. D-AIRY',
+	'comment-placeholder' => 'e.g. Lufthansa - "Die Maus"',
+	'evidence' => 'Evidence',
+	'evidence-placeholder' => <<<TXT
+Add some description here what is special about the aircraft (or why this isn't the case any more) and where to find evidence.
+
+This may be a link to a press article or the most recent photo in one of the aviation photo databases (JetPhotos, Planepictures, etc).
+
+E.g.
+---
+Sticker from "Sendung mit der Maus"
+https://planespotters.net/photos/reg/D-AIRY
+TXT,
+	'awaiting-approval' => 'The request has been sent successfully. Your suggestion is now awaiting approval.',
 );
 
 ?>

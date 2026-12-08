@@ -48,11 +48,14 @@ function onToggleWatchlist() {
 })();
 
 const backToTop = document.querySelector("#backToTop");
-const _top = document.querySelector('#top');
 
-const observer = new IntersectionObserver(([entry]) => {
-	// Show the button once the header is out of view
-	backToTop.classList.toggle('is-visible', !entry.isIntersecting);
-});
+if (backToTop) {
+	const _top = document.querySelector('#top');
 
-observer.observe(_top);
+	const observer = new IntersectionObserver(([entry]) => {
+		// Show the button once the header is out of view
+		backToTop.classList.toggle('is-visible', !entry.isIntersecting);
+	});
+
+	observer.observe(_top);
+}

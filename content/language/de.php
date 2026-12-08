@@ -80,6 +80,7 @@ $STRINGS = array
 		'nicht wiederhergestellt werden. Es kann jedoch ein Token via E-Mail angefordert werden, '.
 		'um ein neues zu vergeben.',
 	'submit' => 'Absenden',
+	'cancel' => 'Abbrechen',
 	'changepasswd' => 'Passwort ändern',
 	'token' => 'Token',
 	'tokenemail' => 'Kombination aus 64 Ziffern/Buchstaben aus der Registrierungs-E-Mail.',
@@ -217,6 +218,26 @@ $STRINGS = array
 	'specials' => 'Specials',
 	'specials-header' => 'Liste besonderer Flugzeuge',
 	'specials-1' => 'Unten stehende Liste enthält die als besonders angezeigten Flugzeuge. Hierbei handelt es sich nicht nur um Sonderbemalungen, sondern alles, was in FRA als besonders angesehen werden kann - seltene Airlines oder Flugzeugmuster, die normalerweise nicht nach FRA eingesetzt werden.',
+	'specials-2' => 'Hier können auch Vorschläge zum Hinzufügen, Ändern oder Löschen aus der Liste gemacht werden. Bitte zuvor die Liste prüfen.',
+	'specials-3' => 'Änderungen sind erst nach Freigabe sichtbar.',
+	'specials-add' => 'Flugzeug hinzufügen',
+	'specials-del' => 'Flugzeug entfernen',
+	'specials-upd' => 'Flugzeug aktualisieren',
+	'reg-placeholder' => 'z.B. D-AIRY',
+	'comment-placeholder' => 'z.B. Lufthansa - "Die Maus"',
+	'evidence' => 'Beleg',
+	'evidence-placeholder' => <<<TXT
+Hier Beschreibung einfügen, warum dieses Flugzeug besonders ist (oder warum nichht mehr) und woher die Information stammt.
+
+Das kann ein Link auf Presseartikel sein oder ein aktuelles Bild aus einer der Fotodatabanken (JetPhotos, Planepictures, etc).
+This may be a link to a press article or the most recent photo in one of the aviation photo databases.
+
+Z.B.
+---
+Aufkleber "Sendung mit der Maus"
+https://planespotters.net/photos/reg/D-AIRY
+TXT,
+	'awaiting-approval' => 'Die Anfrage wurde erfolgreich gesendet und wartet nun auf Freigabe.',
 );
 
 ?>
