@@ -5,13 +5,19 @@ set -euo pipefail
 readonly SCRIPTDIR=$(dirname "${BASH_SOURCE[0]}")
 
 args=()
+dirty=
 
 for arg
 do
 	case "$arg" in
+	--allow-dirty)
+		allowdirty=true
+		;;
+
 	--current-branch)
 		ref=$(git branch --show-current)
 		;;
+
 	--help)
 		this=$(basename "$0")
 		sed $'s/\\\\033/\033/g; s/\$this/'"$this"'/g' <<-"EOF"
@@ -19,6 +25,8 @@ do
 		\033[1;37m$this\033[m [--current-branch] [--help] <domain>
 
 		  Arguments:
+
+		    --allow-dirty     Deploy working copy even with uncommited changes.
 
 		    --current-branch  Use current branch name as remote dir rather than
 		                      the current tag, which is the default.
@@ -28,6 +36,7 @@ do
 			EOF
 		exit
 		;;
+
 	*)
 		args+=("$arg")
 		;;
@@ -57,8 +66,13 @@ readonly vault="$root/vault/fra-flugplan"
 
 git -C "$SCRIPTDIR" diff-index --quiet HEAD -- ||
 {
-	echo "Working copy is dirty. Aborting." >&2
-	exit 1
+	[[ ${allowdirty:-} == true ]] ||
+	{
+		echo "Working copy is dirty. Aborting." >&2
+		exit 1
+	}
+
+	dirty=' (dirty)'
 }
 
 git submodule update --init
@@ -72,7 +86,7 @@ fi
 
 rev=$(
 	git -C "$SCRIPTDIR" log -1 \
-		--no-show-signature --pretty="Version $ref@%h %cd"
+		--no-show-signature --pretty="Version $ref@%h %cd$dirty"
 )
 
 # If checked out under Windows, cygwin permissions are wrong, which
