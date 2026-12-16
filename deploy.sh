@@ -61,6 +61,8 @@ git -C "$SCRIPTDIR" diff-index --quiet HEAD -- ||
 	exit 1
 }
 
+git submodule update --init
+
 if [ -z "${ref:-}" ]; then
 	if ! ref=$(git -C "$SCRIPTDIR" describe --tags --exact-match); then
 		echo "Cannot determine tag." >&2
