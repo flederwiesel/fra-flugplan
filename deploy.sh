@@ -14,17 +14,19 @@ do
 		targetdir=$(git branch --show-current)
 		;;
 	--help)
-		echo "Usage:"
-		echo
-		echo -e " \033[1;37m$(basename "$0")\033[m [--branch] [--help]"
-		echo
-		echo "  Arguments:"
-		echo
-		echo "    --branch  Use current branch name as remote dir rather than"
-		echo "              the current tag, which is the default."
-		echo
-		echo "    --help    Show this message."
-		echo
+		this=$(basename "$0")
+		sed $'s/\\\\033/\033/g; s/\$this/'"$this"'/g' <<-"EOF"
+
+		\033[1;37m$this\033[m [--branch] [--help]
+
+		  Arguments:
+
+		    --branch  Use current branch name as remote dir rather than
+		              the current tag, which is the default.
+
+		    --help    Show this message.
+
+			EOF
 		exit
 		;;
 	*)
