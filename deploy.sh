@@ -11,7 +11,7 @@ for arg
 do
 	case "$arg" in
 	--branch)
-		targetdir=$(git branch --show-current)
+		ref=$(git branch --show-current)
 		;;
 	--help)
 		this=$(basename "$0")
@@ -43,8 +43,8 @@ git -C "$SCRIPTDIR" diff-index --quiet HEAD -- ||
 	exit 1
 }
 
-if [ -z "${targetdir:-}" ]; then
-	if ! targetdir=$(git -C "$SCRIPTDIR" describe --tags --exact-match); then
+if [ -z "${ref:-}" ]; then
+	if ! ref=$(git -C "$SCRIPTDIR" describe --tags --exact-match); then
 		echo "Cannot determine tag." >&2
 		exit 1
 	fi
@@ -52,14 +52,14 @@ fi
 
 rev=$(
 	git -C "$SCRIPTDIR" log -1 \
-		--no-show-signature --pretty="Version $targetdir@%h %cd"
+		--no-show-signature --pretty="Version $ref@%h %cd"
 )
 
 # If checked out under Windows, cygwin permissions are wrong, which
 # may lead to permissions being wrong on the server.
 
-ssh fra-flugplan.de "rm -rf $root/$targetdir"
-ssh fra-flugplan.de "mkdir -p $root/$targetdir httpdocs/var/log"
+ssh fra-flugplan.de "rm -rf $root/$ref"
+ssh fra-flugplan.de "mkdir -p $root/$ref httpdocs/var/log"
 rsync -av \
 --exclude="~*" \
 --exclude="*~" \
@@ -111,12 +111,12 @@ rsync -av \
 --filter="+ script/jquery*/***" \
 --filter="+ user.php" \
 --filter="- *" \
-"$SCRIPTDIR/" fra-flugplan.de:"$root/$targetdir/"
+"$SCRIPTDIR/" fra-flugplan.de:"$root/$ref/"
 
 ssh fra-flugplan.de <<EOF
-echo "$targetdir" > "$root/target"
-echo "$rev" > "$root/$targetdir/git-rev"
-cp "\$HOME/.config/fra-flugplan/.config" "$root/$targetdir/.config"
+echo "$ref" > "$root/target"
+echo "$rev" > "$root/$ref/git-rev"
+cp "\$HOME/.config/fra-flugplan/.config" "$root/$ref/.config"
 EOF
 
 echo -e "\033[32mSUCCESS.\033[m"
