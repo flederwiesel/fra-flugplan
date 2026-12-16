@@ -9,21 +9,21 @@ args=()
 for arg
 do
 	case "$arg" in
-	--branch)
+	--current-branch)
 		ref=$(git branch --show-current)
 		;;
 	--help)
 		this=$(basename "$0")
 		sed $'s/\\\\033/\033/g; s/\$this/'"$this"'/g' <<-"EOF"
 
-		\033[1;37m$this\033[m [--branch] [--help] <domain>
+		\033[1;37m$this\033[m [--current-branch] [--help] <domain>
 
 		  Arguments:
 
-		    --branch  Use current branch name as remote dir rather than
-		              the current tag, which is the default.
+		    --current-branch  Use current branch name as remote dir rather than
+		                      the current tag, which is the default.
 
-		    --help    Show this message.
+		    --help            Show this message.
 
 			EOF
 		exit
