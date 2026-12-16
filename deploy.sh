@@ -6,6 +6,7 @@ readonly SCRIPTDIR=$(dirname "${BASH_SOURCE[0]}")
 
 args=()
 dirty=
+skip=flights,visits,watchlist-notifications
 
 for arg
 do
@@ -18,20 +19,39 @@ do
 		ref=$(git branch --show-current)
 		;;
 
+	--init-db)
+		initdb=true
+		;;
+
+	--clone-db)
+		clonedb=true
+		;;
+
+	--skip-tables=*)
+		skip="${arg#*=}"
+		;;
+
 	--help)
 		this=$(basename "$0")
 		sed $'s/\\\\033/\033/g; s/\$this/'"$this"'/g' <<-"EOF"
 
-		\033[1;37m$this\033[m [--current-branch] [--help] <domain>
+			\033[1;37m$this\033[m [options] <domain>
 
-		  Arguments:
+			  Options:
 
-		    --allow-dirty     Deploy working copy even with uncommited changes.
+			    --allow-dirty     Deploy working copy even with uncommited changes.
 
-		    --current-branch  Use current branch name as remote dir rather than
-		                      the current tag, which is the default.
+			    --current-branch  Use current branch name as remote dir rather than
+			                      the current tag, which is the default.
 
-		    --help            Show this message.
+			    --init-db         Initialise database from SQL definition.
+
+			    --clone-db        Clone production database to current environment.
+
+			    --skip-tables     Specify which tables NOT to clone.
+			                      (default: flights,visits,watchlist-notifications)
+
+			    --help            Show this message.
 
 			EOF
 		exit
@@ -60,6 +80,25 @@ domain="${1:-}"
 		EOF
 	exit 2
 }
+
+if [[ ${initdb:-} == true ]]; then
+	if [[ $domain == fra-flugplan ]]; then
+		echo "Refusing to erase db on $domain." >&2
+		exit 1
+	fi
+fi
+
+if [[ ${clonedb:-} == true ]]; then
+	if [[ $domain == fra-flugplan ]]; then
+		echo "Cannot clone $domain db on itself." >&2
+		exit 1
+	fi
+
+	if [[ ${initdb:-} == true ]]; then
+		echo "--init-db and --clone-db are mutually exclusive." >&2
+		exit 1
+	fi
+fi
 
 readonly root="httpdocs/$domain"
 readonly vault="$root/vault/fra-flugplan"
@@ -143,6 +182,8 @@ rsync -av \
 --filter="- script/jquery-ui-ThemeParams.json" \
 --filter="+ script/*" \
 --filter="+ script/jquery*/***" \
+--filter="+ sql/" \
+--filter="+ sql/fra-flugplan.sql" \
 --filter="+ user.php" \
 --filter="- *" \
 "$SCRIPTDIR/" fra-flugplan.de:"$vault/$ref/"
@@ -158,5 +199,46 @@ if [[ $domain != fra-flugplan.de ]]; then
 	ln -s "vault/fra-flugplan/$ref" "$root/fra-flugplan"
 fi
 EOF
+
+# Initialise database from file or clone from prod system
+db="${domain%.*}"
+
+if [[ ${initdb:-}${clonedb:-} == true ]]; then
+	# Always initialise from file, as we need all tables,
+	# but --clone-db omits some of them.
+	ssh fra-flugplan.de <<-EOF
+	mariadb --defaults-file="\$HOME/.my-$db.cnf" "$db" < <(
+		sed 's/\`fra-flugplan\`/\`'"$db"'\`/g' \
+			"$vault/$ref/sql/fra-flugplan.sql"
+	)
+	EOF
+fi
+
+if [[ ${clonedb:-} == true ]]; then
+	# Export original database, import a clone for testing.
+	readarray -t ignore <<< "${skip//,/$'\n'}"
+
+	ssh fra-flugplan.de <<-EOF
+	sql="/tmp/$db.sql"
+
+	trap "rm '/tmp/$db.sql'" EXIT
+
+	mysqldump \
+		--defaults-file="\$HOME/.my-fra-flugplan.cnf" \
+		--set-charset \
+		--default-character-set=utf8 \
+		--order-by-primary \
+		--create-options \
+		--extended-insert \
+		--no-autocommit \
+		--comments \
+		--net_buffer_length=256k \
+		--databases fra-flugplan \
+		${ignore[@]/#/--ignore-table=fra-flugplan.} |
+	sed 's/\`fra-flugplan\`/\`'"$db"'\`/g' > "/tmp/$db.sql"
+
+	mariadb --defaults-file="\$HOME/.my-$db.cnf" "$db" < "/tmp/$db.sql"
+	EOF
+fi
 
 echo -e "\033[32mSUCCESS.\033[m"
