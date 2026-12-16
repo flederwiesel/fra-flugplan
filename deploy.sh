@@ -3,7 +3,6 @@
 set -euo pipefail
 
 readonly SCRIPTDIR=$(dirname "${BASH_SOURCE[0]}")
-readonly root=httpdocs/vault/fra-flugplan
 
 args=()
 
@@ -17,7 +16,7 @@ do
 		this=$(basename "$0")
 		sed $'s/\\\\033/\033/g; s/\$this/'"$this"'/g' <<-"EOF"
 
-		\033[1;37m$this\033[m [--branch] [--help]
+		\033[1;37m$this\033[m [--branch] [--help] <domain>
 
 		  Arguments:
 
@@ -36,6 +35,25 @@ do
 done
 
 set -- "${args[@]}"
+
+domain="${1:-}"
+
+[[ $domain =~ ((dev|qual)\.)?fra-flugplan\.de ]] ||
+{
+	cat <<-'EOF' >&2
+
+		Domain must be one of
+
+		  * dev.fra-flugplan.de
+		  * qual.fra-flugplan.de
+		  * fra-flugplan.de
+
+		EOF
+	exit 2
+}
+
+readonly root="httpdocs/$domain"
+readonly vault="$root/vault/fra-flugplan"
 
 git -C "$SCRIPTDIR" diff-index --quiet HEAD -- ||
 {
@@ -58,8 +76,8 @@ rev=$(
 # If checked out under Windows, cygwin permissions are wrong, which
 # may lead to permissions being wrong on the server.
 
-ssh fra-flugplan.de "rm -rf $root/$ref"
-ssh fra-flugplan.de "mkdir -p $root/$ref httpdocs/var/log"
+ssh fra-flugplan.de "rm -rf '$vault/$ref'"
+ssh fra-flugplan.de "mkdir -p '$vault/$ref' '$root/var/log' '$root/var/run/fra-flugplan'"
 rsync -av \
 --exclude="~*" \
 --exclude="*~" \
@@ -111,12 +129,18 @@ rsync -av \
 --filter="+ script/jquery*/***" \
 --filter="+ user.php" \
 --filter="- *" \
-"$SCRIPTDIR/" fra-flugplan.de:"$root/$ref/"
+"$SCRIPTDIR/" fra-flugplan.de:"$vault/$ref/"
 
 ssh fra-flugplan.de <<EOF
-echo "$ref" > "$root/target"
-echo "$rev" > "$root/$ref/git-rev"
-cp "\$HOME/.config/fra-flugplan/.config" "$root/$ref/.config"
+echo "$ref" > "$vault/target"
+echo "$rev" > "$vault/$ref/git-rev"
+
+cp "\$HOME/.config/fra-flugplan/.config" "$vault/$ref/.config"
+
+if [[ $domain != fra-flugplan.de ]]; then
+	rm -f "$root/fra-flugplan"
+	ln -s "vault/fra-flugplan/$ref" "$root/fra-flugplan"
+fi
 EOF
 
 echo -e "\033[32mSUCCESS.\033[m"
