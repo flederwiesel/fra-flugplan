@@ -131,9 +131,9 @@ rev=$(
 # If checked out under Windows, cygwin permissions are wrong, which
 # may lead to permissions being wrong on the server.
 
-ssh fra-flugplan.de "rm -rf '$vault/$ref'"
 ssh fra-flugplan.de "mkdir -p '$vault/$ref' '$root/var/log' '$root/var/run/fra-flugplan'"
 rsync -av \
+--delete \
 --exclude="~*" \
 --exclude="*~" \
 --exclude="*.pdn" \
