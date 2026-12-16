@@ -157,8 +157,7 @@ exit # testsuite: ==============================================================
 
 # Insert some default airlines/aicrafts, as well as users and watched regs
 query fra-flugplan < <(
-	cat "$PRJDIR/sql/data/countries.sql" \
-		"$PRJDIR/sql/data/airlines.sql" \
+	cat "$PRJDIR/sql/data/airlines.sql" \
 		"$PRJDIR/sql/data/airports.sql" \
 		"$PRJDIR/sql/data/models.sql"
 )

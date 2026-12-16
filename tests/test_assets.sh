@@ -3,8 +3,7 @@
 readonly MOBILE='Opera/9.80 (Android 2.3.7; Linux; Opera Mobi/46154) Presto/2.11.355 Version/12.10'
 
 query fra-flugplan < <(
-	cat "$PRJDIR/sql/data/countries.sql" \
-	    "$PRJDIR/sql/data/airports.sql" \
+	cat "$PRJDIR/sql/data/airports.sql" \
 	    "$PRJDIR/sql/data/airlines.sql" \
 	    "$PRJDIR/sql/data/models.sql" \
 )
