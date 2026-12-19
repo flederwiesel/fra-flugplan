@@ -141,7 +141,7 @@ rsync -av \
 --filter="+ .htaccess" \
 --filter="+ api/" \
 --filter="+ api/.htaccess" \
---filter="+ api/specials.php" \
+--filter="+ api/*.php" \
 --filter="+ apple-touch-icon.png" \
 --filter="+ classes/" \
 --filter="+ classes/*" \
