@@ -1,8 +1,7 @@
 query fra-flugplan < "$PRJDIR/sql/data/specials.sql"
 
 test_1_html_list() {
-	browse "$url?page=specials" \
-	sed 's/"ref":"[^"]*"/"ref":"0"/g'
+	browse "$url?page=specials"
 }
 
 # @fileext=json
