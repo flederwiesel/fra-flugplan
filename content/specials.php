@@ -32,7 +32,7 @@ if ($db)
 			<span class="upd"><?= $STRINGS['specials-upd'] ?></span>
 		</h4>
 		<div>
-			<div class="status"></div>
+			<div class="status error"></div>
 			<div>
 				<label for="reg"><?= $STRINGS['reg'] ?></label>
 				<input type="text" name="reg" placeholder="<?= $STRINGS['reg-placeholder'] ?>" autofocus></input>
