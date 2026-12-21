@@ -2,6 +2,8 @@
 
 readonly VERSION=2.0
 
+set -euo pipefail
+
 help() {
 	this=$(basename "${BASH_SOURCE[0]}")
 
@@ -94,6 +96,8 @@ remove() {
 	fi
 }
 
+trap 'echo "Failed in ${BASH_SOURCE[0]}($LINENO): $BASH_COMMAND" >&2' ERR
+
 action=
 var=
 args=()
@@ -163,7 +167,7 @@ while read -r line; do
 	headers+=("$line")
 done
 
-if [ -z "$to" ]; then
+if [ -z "${to:-}" ]; then
 	echo "No recipient specified!" >&2
 	exit 1
 elif [ ! -f "/etc/mailtodisk/$to" ]; then
