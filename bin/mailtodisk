@@ -16,6 +16,7 @@ help() {
 		             where recipient definition files will be placed).
 		-h --help
 		-r --remove  RECEIPIENT
+		   --syslog  Print errors to syslog in addition to stderr.
 
 		Emails will be read from stdin and "receipents" used from the "To:" header field.
 
@@ -108,6 +109,10 @@ do
 			action=remove
 			;;
 
+		--syslog)
+			syslog=true
+			;;
+
 		-v|--version)
 			echo "$VERSION"
 			exit
@@ -121,6 +126,12 @@ do
 done
 
 set -- "${args[@]}"
+
+if [[ ${syslog:-} == true ]]; then
+	echo() {
+		logger --priority mail.err --tag mailtodisk --stderr "$@"
+	}
+fi
 
 if [[ $action ]]; then
 	$action "$@"
