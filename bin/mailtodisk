@@ -12,13 +12,10 @@ help() {
 		Usage: $this
 
 		-a --add     RECEIPIENT FILE
-		-c --check
 		   --confdir Path to config dir (parent of `mailtodisk` dir -
 		             where recipient definition files will be placed).
 		-h --help
-		-i --install
 		-r --remove  RECEIPIENT
-		-v --verbose
 
 		Emails will be read from stdin and "receipents" used from the "To:" header field.
 
@@ -29,6 +26,12 @@ help() {
 		for certain receipients.
 
 		Currently, only a single receipient per message is supported.
+
+		Add it to your `php.ini` like:
+
+		```
+		sendmail_path = 'bash -c "/.../bin/mailtodisk --confdir=/.../etc --syslog 2>>/var/log/mailtodisk"'
+		```
 
 		EOF
 }
@@ -46,39 +49,6 @@ add() {
 			exit 2
 		else
 			echo "$dest" > "${confdir:-$CONFDIR}/mailtodisk/$receipient"
-		fi
-	fi
-}
-
-# Check whether mailtodisk is properly installed
-check() {
-	if ! stat=$(stat -c "%a %n" "${confdir:-$CONFDIR}/mailtodisk"); then
-		exit 1
-	else
-		read perm file <<< "$stat"
-
-		if [ ! -d "$file" ]; then
-			echo "$file is not a directory." >&2
-			exit 1
-		elif [ "$perm" != "777" ]; then
-			echo "$file: $perm (must have 777)." >&2
-			exit 1
-		fi
-	fi
-}
-
-install() {
-	if [ -d "${confdir:-$CONFDIR}/mailtodisk" ]; then
-		chmod 0777 "${confdir:-$CONFDIR}/mailtodisk"
-	else
-		if [ -e "${confdir:-$CONFDIR}/mailtodisk" ]; then
-			if ! [ -d "${confdir:-$CONFDIR}/mailtodisk" ]; then
-				rm -rf "${confdir:-$CONFDIR}/mailtodisk"
-			fi
-		fi
-
-		if ! [ -d "${confdir:-$CONFDIR}/mailtodisk" ]; then
-			mkdir -m 777 "${confdir:-$CONFDIR}/mailtodisk"
 		fi
 	fi
 }
@@ -103,6 +73,7 @@ trap 'echo "Failed in ${BASH_SOURCE[0]}($LINENO): $BASH_COMMAND" >&2' ERR
 this=$(realpath "${BASH_SOURCE[0]}")
 httproot="${this%/vault/*}"
 
+readonly BINDIR="$httproot/bin"
 readonly CONFDIR="$httproot/etc"
 
 action=
@@ -120,10 +91,6 @@ do
 			action=add
 			;;
 
-		-c|--check)
-			action=check
-			;;
-
 		--confdir)
 			var=confdir
 			;;
@@ -135,10 +102,6 @@ do
 		-h|--help)
 			help
 			exit 0
-			;;
-
-		-i|--install)
-			action=install
 			;;
 
 		-r|--remove)
