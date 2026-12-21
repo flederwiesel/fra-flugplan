@@ -13,6 +13,8 @@ help() {
 
 		-a --add     RECEIPIENT FILE
 		-c --check
+		   --confdir Path to config dir (parent of `mailtodisk` dir -
+		             where recipient definition files will be placed).
 		-h --help
 		-i --install
 		-r --remove  RECEIPIENT
@@ -43,14 +45,14 @@ add() {
 			echo "Please specify destination for '$receipient'." >&2
 			exit 2
 		else
-			echo "$dest" > "/etc/mailtodisk/$receipient"
+			echo "$dest" > "${confdir:-$CONFDIR}/mailtodisk/$receipient"
 		fi
 	fi
 }
 
 # Check whether mailtodisk is properly installed
 check() {
-	if ! stat=$(stat -c "%a %n" /etc/mailtodisk); then
+	if ! stat=$(stat -c "%a %n" "${confdir:-$CONFDIR}/mailtodisk"); then
 		exit 1
 	else
 		read perm file <<< "$stat"
@@ -66,17 +68,17 @@ check() {
 }
 
 install() {
-	if [ -d /etc/mailtodisk ]; then
-		chmod 0777 /etc/mailtodisk
+	if [ -d "${confdir:-$CONFDIR}/mailtodisk" ]; then
+		chmod 0777 "${confdir:-$CONFDIR}/mailtodisk"
 	else
-		if [ -e /etc/mailtodisk ]; then
-			if ! [ -d /etc/mailtodisk ]; then
-				rm -rf /etc/mailtodisk
+		if [ -e "${confdir:-$CONFDIR}/mailtodisk" ]; then
+			if ! [ -d "${confdir:-$CONFDIR}/mailtodisk" ]; then
+				rm -rf "${confdir:-$CONFDIR}/mailtodisk"
 			fi
 		fi
 
-		if ! [ -d /etc/mailtodisk ]; then
-			mkdir -m 777 /etc/mailtodisk
+		if ! [ -d "${confdir:-$CONFDIR}/mailtodisk" ]; then
+			mkdir -m 777 "${confdir:-$CONFDIR}/mailtodisk"
 		fi
 	fi
 }
@@ -89,14 +91,19 @@ remove() {
 		exit 2
 	else
 		if [ "*" = "$receipient" ]; then
-			rm -f "/etc/mailtodisk/"*
+			rm -f "${confdir:-$CONFDIR}/mailtodisk/"*
 		else
-			rm -f "/etc/mailtodisk/$receipient"
+			rm -f "${confdir:-$CONFDIR}/mailtodisk/$receipient"
 		fi
 	fi
 }
 
 trap 'echo "Failed in ${BASH_SOURCE[0]}($LINENO): $BASH_COMMAND" >&2' ERR
+
+this=$(realpath "${BASH_SOURCE[0]}")
+httproot="${this%/vault/*}"
+
+readonly CONFDIR="$httproot/etc"
 
 action=
 var=
@@ -115,6 +122,14 @@ do
 
 		-c|--check)
 			action=check
+			;;
+
+		--confdir)
+			var=confdir
+			;;
+
+		--confdir=*)
+			confdir="${arg#*=}"
 			;;
 
 		-h|--help)
@@ -170,11 +185,11 @@ done
 if [ -z "${to:-}" ]; then
 	echo "No recipient specified!" >&2
 	exit 1
-elif [ ! -f "/etc/mailtodisk/$to" ]; then
-	echo "No such mailbox: '/etc/mailtodisk/$to'." >&2
+elif [ ! -f "${confdir:-$CONFDIR}/mailtodisk/$to" ]; then
+	echo "No such mailbox: '${confdir:-$CONFDIR}/mailtodisk/$to'." >&2
 	exit 1
 else
-	file=$(cat "/etc/mailtodisk/$to")
+	file=$(cat "${confdir:-$CONFDIR}/mailtodisk/$to")
 
 	if [ -n "$file" ]; then
 		dir=$(dirname "$file")
