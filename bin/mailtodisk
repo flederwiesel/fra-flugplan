@@ -159,7 +159,7 @@ while read -r line; do
 				$line =~ ^To:\ .*\ \<([a-z0-9.-]+@[a-z0-9.-]+\.[a-z]+)\>$ ]]; then
 			to="${BASH_REMATCH[1]}"
 		else
-			echo "Expected user@domain.tld, found \`$to\`." >&2
+			echo "Expected user@domain.tld, found '$line'." >&2
 			exit 1
 		fi
 	fi
@@ -171,7 +171,7 @@ if [ -z "${to:-}" ]; then
 	echo "No recipient specified!" >&2
 	exit 1
 elif [ ! -f "/etc/mailtodisk/$to" ]; then
-	echo "No such mailbox: \`$to\`." >&2
+	echo "No such mailbox: '/etc/mailtodisk/$to'." >&2
 	exit 1
 else
 	file=$(cat "/etc/mailtodisk/$to")
