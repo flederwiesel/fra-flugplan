@@ -1,6 +1,6 @@
 #!/bin/bash
 
-readonly VERSION=2.0
+readonly VERSION=3.0
 
 set -euo pipefail
 
