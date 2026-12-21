@@ -2,53 +2,19 @@
 
 readonly VERSION=2.0
 
-if [ $# -gt 0 ]; then
-	case "$1" in
-	-a|--add)
-		shift
-		receipient="$1"
-		dest="$2"
+help() {
+	this=$(basename "${BASH_SOURCE[0]}")
 
-		if [ -z "$receipient" ]; then
-			echo "Please specify receipient." >&2
-			exit 2
-		else
-			if [ -z "$dest" ]; then
-				echo "Please specify destination for '$receipient'." >&2
-				exit 2
-			else
-				echo "$dest" > "/etc/mailtodisk/$receipient"
-			fi
-		fi
-		;;
+	sed "s/\$this/$this/g; 3,\$ { s/^/  /g }" <<-"EOF"
 
-	-c|--check)
-		# Check whether mailtodisk is properly installed
-		if ! stat=$(stat -c "%a %n" /etc/mailtodisk); then
-			exit 1
-		else
-			read perm file <<< "$stat"
+		Usage: $this
 
-			if [ ! -d "$file" ]; then
-				echo "$file is not a directory." >&2
-				exit 1
-			elif [ "$perm" != "777" ]; then
-				echo "$file: $perm (must have 777)." >&2
-				exit 1
-			fi
-		fi
-		;;
-
-	-h|--help)
-		echo "$0"
-		cat <<-EOF
-
-		  -a --add     RECEIPIENT FILE
-		  -c --check
-		  -h --help
-		  -i --install
-		  -r --remove  RECEIPIENT FILE
-		  -v --verbose
+		-a --add     RECEIPIENT FILE
+		-c --check
+		-h --help
+		-i --install
+		-r --remove  RECEIPIENT
+		-v --verbose
 
 		Emails will be read from stdin and "receipents" used from the "To:" header field.
 
@@ -60,88 +26,164 @@ if [ $# -gt 0 ]; then
 
 		Currently, only a single receipient per message is supported.
 
-EOF
-		;;
+		EOF
+}
 
-	-i|--install)
-			if [ -d /etc/mailtodisk ]; then
-				chmod 0777 /etc/mailtodisk
-			else
-				if [ -e /etc/mailtodisk ]; then
-					if ! [ -d /etc/mailtodisk ]; then
-						rm -rf /etc/mailtodisk
-					fi
-				fi
+add() {
+	local receipient="$1"
+	local dest="$2"
 
-				if ! [ -d /etc/mailtodisk ]; then
-					mkdir -m 777 /etc/mailtodisk
-				fi
-			fi
-		;;
-
-	-r|--remove)
-		shift
-
-		if [ -z "$1" ]; then
-			echo "Please specify receipient." >&2
+	if [ -z "$receipient" ]; then
+		echo "Please specify receipient." >&2
+		exit 2
+	else
+		if [ -z "$dest" ]; then
+			echo "Please specify destination for '$receipient'." >&2
 			exit 2
 		else
-			if [ "*" = "$1" ]; then
-				rm -f "/etc/mailtodisk/"*
-			else
-				rm -f "/etc/mailtodisk/$1"
-			fi
+			echo "$dest" > "/etc/mailtodisk/$receipient"
 		fi
-		;;
-	-v|--version)
-		echo "$VERSION"
-		;;
-	*)
-		echo "Don't know what to do for '$1'" >&2
-		exit 2
-		;;
-	esac
-else
-	headers=("Date: $(date --rfc-2822)")
+	fi
+}
 
-	while read -r line; do
-		[[ $line ]] || break
-
-		if [[ ${line:0:4} == 'To: ' ]]; then
-			if [[ $line =~ ^To:\ ([a-z0-9.-]+@[a-z0-9.-]+\.[a-z]+)$ ||
-			      $line =~ ^To:\ .*\ \<([a-z0-9.-]+@[a-z0-9.-]+\.[a-z]+)\>$ ]]; then
-				to="${BASH_REMATCH[1]}"
-			else
-				echo "Expected user@domain.tld, found \`$to\`." >&2
-				exit 1
-			fi
-		fi
-
-		headers+=("$line")
-	done
-
-	if [ -z "$to" ]; then
-		echo "No recipient specified!" >&2
-		exit 1
-	elif [ ! -f "/etc/mailtodisk/$to" ]; then
-		echo "No such mailbox: \`$to\`." >&2
+# Check whether mailtodisk is properly installed
+check() {
+	if ! stat=$(stat -c "%a %n" /etc/mailtodisk); then
 		exit 1
 	else
-		file=$(cat "/etc/mailtodisk/$to")
+		read perm file <<< "$stat"
 
-		if [ -n "$file" ]; then
-			dir=$(dirname "$file")
+		if [ ! -d "$file" ]; then
+			echo "$file is not a directory." >&2
+			exit 1
+		elif [ "$perm" != "777" ]; then
+			echo "$file: $perm (must have 777)." >&2
+			exit 1
+		fi
+	fi
+}
 
-			if [ -d "$dir" ]; then
-				{
-					# Remove CR from EOL of header fields, as (at least XAMPP's)
-					# PHP does not handle EOL consistently across headers.
-					printf '%s\n' "${headers[@]%$'\r'}"
-					printf '\n'
-					cat
-					printf '======================================================\n'
-				} >> "$file"
+install() {
+	if [ -d /etc/mailtodisk ]; then
+		chmod 0777 /etc/mailtodisk
+	else
+		if [ -e /etc/mailtodisk ]; then
+			if ! [ -d /etc/mailtodisk ]; then
+				rm -rf /etc/mailtodisk
 			fi
+		fi
+
+		if ! [ -d /etc/mailtodisk ]; then
+			mkdir -m 777 /etc/mailtodisk
+		fi
+	fi
+}
+
+remove() {
+	local receipient="$1"
+
+	if [ -z "$receipient" ]; then
+		echo "Please specify receipient." >&2
+		exit 2
+	else
+		if [ "*" = "$receipient" ]; then
+			rm -f "/etc/mailtodisk/"*
+		else
+			rm -f "/etc/mailtodisk/$receipient"
+		fi
+	fi
+}
+
+action=
+var=
+args=()
+
+for arg
+do
+	if [[ ${var:-} ]]; then
+		printf -v "$var" "%s" "$arg"
+		unset var
+	else
+		case "$arg" in
+		-a|--add)
+			action=add
+			;;
+
+		-c|--check)
+			action=check
+			;;
+
+		-h|--help)
+			help
+			exit 0
+			;;
+
+		-i|--install)
+			action=install
+			;;
+
+		-r|--remove)
+			action=remove
+			;;
+
+		-v|--version)
+			echo "$VERSION"
+			exit
+			;;
+
+		*)
+			args+=("$arg")
+			;;
+		esac
+	fi
+done
+
+set -- "${args[@]}"
+
+if [[ $action ]]; then
+	$action "$@"
+	exit
+fi
+
+headers=("Date: $(date --rfc-2822)")
+
+while read -r line; do
+	[[ $line ]] || break
+
+	if [[ ${line:0:4} == 'To: ' ]]; then
+		if [[ $line =~ ^To:\ ([a-z0-9.-]+@[a-z0-9.-]+\.[a-z]+)$ ||
+				$line =~ ^To:\ .*\ \<([a-z0-9.-]+@[a-z0-9.-]+\.[a-z]+)\>$ ]]; then
+			to="${BASH_REMATCH[1]}"
+		else
+			echo "Expected user@domain.tld, found \`$to\`." >&2
+			exit 1
+		fi
+	fi
+
+	headers+=("$line")
+done
+
+if [ -z "$to" ]; then
+	echo "No recipient specified!" >&2
+	exit 1
+elif [ ! -f "/etc/mailtodisk/$to" ]; then
+	echo "No such mailbox: \`$to\`." >&2
+	exit 1
+else
+	file=$(cat "/etc/mailtodisk/$to")
+
+	if [ -n "$file" ]; then
+		dir=$(dirname "$file")
+
+		if [ -d "$dir" ]; then
+			{
+				# Remove CR from EOL of header fields, as (at least XAMPP's)
+				# PHP does not handle EOL consistently across headers.
+				printf '%s\n' "${headers[@]%$'\r'}"
+				printf '\n'
+				cat
+				printf '======================================================\n'
+			} >> "$file"
 		fi
 	fi
 fi
