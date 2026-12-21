@@ -12,6 +12,7 @@ help() {
 		Usage: $this
 
 		-a --add     RECEIPIENT FILE
+		   --allow-unknown-recipients
 		   --confdir Path to config dir (parent of `mailtodisk` dir -
 		             where recipient definition files will be placed).
 		-h --help
@@ -92,6 +93,10 @@ do
 			action=add
 			;;
 
+		--allow-unknown-recipients)
+			unknownok=true
+			;;
+
 		--confdir)
 			var=confdir
 			;;
@@ -161,6 +166,8 @@ if [ -z "${to:-}" ]; then
 	exit 1
 elif [ ! -f "${confdir:-$CONFDIR}/mailtodisk/$to" ]; then
 	echo "No such mailbox: '${confdir:-$CONFDIR}/mailtodisk/$to'." >&2
+
+	[[ ${unknownok:-false} == true ]] ||
 	exit 1
 else
 	file=$(cat "${confdir:-$CONFDIR}/mailtodisk/$to")
