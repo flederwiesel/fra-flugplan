@@ -128,11 +128,37 @@ rev=$(
 		--no-show-signature --pretty="Version $ref@%h %cd$dirty"
 )
 
+dirs=(
+	"$vault/$ref"
+	"$root/var/log"
+	"$root/var/run/fra-flugplan"
+)
+
+rsync=()
+
+if [[ $domain != fra-flugplan.de ]]; then
+	dirs+=("$root/etc")
+	rsync+=(
+		--filter='+ bin'
+		--filter='+ bin/mailtodisk'
+	)
+fi
+
+# Quote paths
+readarray -t dirs < <(printf "%q\n" "${dirs[@]}")
+
+ssh -T fra-flugplan.de <<-EOF
+	mkdir -p -v ${dirs[@]}
+
+	if [ -d '$root/etc' ]; then
+		chmod 0733 '$root/etc'
+	fi
+	EOF
+
 # If checked out under Windows, cygwin permissions are wrong, which
 # may lead to permissions being wrong on the server.
-
-ssh fra-flugplan.de "mkdir -p '$vault/$ref' '$root/var/log' '$root/var/run/fra-flugplan'"
 rsync -av \
+"${rsync[@]:-}" \
 --delete \
 --exclude="~*" \
 --exclude="*~" \
@@ -191,7 +217,7 @@ rsync -av \
 --filter="- *" \
 "$SCRIPTDIR/" fra-flugplan.de:"$vault/$ref/"
 
-ssh fra-flugplan.de <<EOF
+ssh -T fra-flugplan.de <<EOF
 echo "$ref" > "$vault/target"
 echo "$rev" > "$vault/$ref/git-rev"
 
@@ -209,7 +235,7 @@ db="${domain%.*}"
 if [[ ${initdb:-}${clonedb:-} == true ]]; then
 	# Always initialise from file, as we need all tables,
 	# but --clone-db omits some of them.
-	ssh fra-flugplan.de <<-EOF
+	ssh -T fra-flugplan.de <<-EOF
 	mariadb --defaults-file="\$HOME/.my-$db.cnf" "$db" < <(
 		sed 's/\`fra-flugplan\`/\`'"$db"'\`/g' \
 			"$vault/$ref/sql/fra-flugplan.sql"
@@ -221,7 +247,7 @@ if [[ ${clonedb:-} == true ]]; then
 	# Export original database, import a clone for testing.
 	readarray -t ignore <<< "${skip//,/$'\n'}"
 
-	ssh fra-flugplan.de <<-EOF
+	ssh -T fra-flugplan.de <<-EOF
 	sql="/tmp/$db.sql"
 
 	trap "rm '/tmp/$db.sql'" EXIT

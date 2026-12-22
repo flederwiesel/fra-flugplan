@@ -89,8 +89,14 @@ set -- "${argv[@]}"
 ###############################################################################
 
 readonly SCRIPTDIR=$(realpath "$(dirname "${BASH_SOURCE[0]}")")
+declare -rx PRJDIR=$(git -C "$SCRIPTDIR" rev-parse --show-toplevel)
+readonly BINDIR="$PRJDIR/bin"
+declare -rx CONFDIR="${PRJDIR%%/htdocs/*}/htdocs/etc"
+declare -rx DATADIR="${PRJDIR%%/htdocs/*}/htdocs/var/run/fra-flugplan"
 declare -rx FRA_FLUGPLAN_HOST="${FRA_FLUGPLAN_HOST:-fra-flugplan.local}"
 declare -rx url="https://$FRA_FLUGPLAN_HOST"
+
+export PATH="$BINDIR:$PATH"
 
 source "$SCRIPTDIR/functions.inc.sh"
 
@@ -103,9 +109,6 @@ chkdep minversion php        "5.4"    "$(curl -sSI "https://$FRA_FLUGPLAN_HOST/"
 chkdep minversion mysql      "14.14"  "$(mysql --version 2>&1 || echo | sed -r 's/^[^0-9]*([^ ]+).*/\1/g')"
 chkdep minversion jq         "1.5"    "$(jq --version 2>&1 || echo | sed 's/^[^0-9]*//g')"
 chkdep minversion python     "2.7.3"  "$(python --version 2>&1 | sed 's/^[^0-9]*//g')"
-
-declare -rx PRJDIR=$(git -C "$SCRIPTDIR" rev-parse --show-toplevel)
-readonly DATADIR="${PRJDIR%%/htdocs/*}/htdocs/var/run/fra-flugplan"
 
 mkdir -p "$DATADIR"
 
@@ -249,7 +252,7 @@ do
 			fi
 
 			# Setup mails from function decorators
-			mailtodisk --remove '*'
+			mailtodisk --confdir "$CONFDIR" --remove '*'
 
 			mailto=(
 				${testcase_mailto[$testcase]:-}
@@ -263,7 +266,7 @@ do
 
 				for recipient in "${recipients[@]}"
 				do
-					mailtodisk --add "$recipient" "$mailbox"
+					mailtodisk --confdir "$CONFDIR" --add "$recipient" "$mailbox"
 				done
 			fi
 
