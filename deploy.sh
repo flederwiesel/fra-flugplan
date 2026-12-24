@@ -137,7 +137,8 @@ dirs=(
 rsync=()
 
 if [[ $domain != fra-flugplan.de ]]; then
-	dirs+=("$root/etc")
+	# Don't send mails from dev/qual environments
+	dirs+=("$root/etc/mailtodisk")
 	rsync+=(
 		--filter='+ bin'
 		--filter='+ bin/mailtodisk'
@@ -150,8 +151,8 @@ readarray -t dirs < <(printf "%q\n" "${dirs[@]}")
 ssh -T fra-flugplan.de <<-EOF
 	mkdir -p -v ${dirs[@]}
 
-	if [ -d '$root/etc' ]; then
-		chmod 0733 '$root/etc'
+	if [ -d '$root/etc/mailtodisk' ]; then
+		chmod 0733 '$root/etc/mailtodisk'
 	fi
 	EOF
 
